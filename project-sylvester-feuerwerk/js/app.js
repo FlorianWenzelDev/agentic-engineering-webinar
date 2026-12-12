@@ -27,6 +27,11 @@
       quizHeading: document.getElementById("quiz-heading"),
       quizBody: document.getElementById("quiz-body"),
       quizFeedback: document.getElementById("quiz-feedback"),
+      quizDialog: document.getElementById("quiz-dialog"),
+      dialogHeading: document.getElementById("dialog-heading"),
+      dialogBody: document.getElementById("dialog-body"),
+      dialogFeedback: document.getElementById("dialog-feedback"),
+      dialogClose: document.getElementById("dialog-close"),
       resetButton: els.resetButton
     });
 
@@ -78,13 +83,13 @@
 
     ui.showReward(stage.reward);
     render();
-    ui.focusReadyStage();
+    if (!ui.isNarrowView()) ui.focusReadyStage();
 
     window.setTimeout(() => {
       if (state.token !== token) return;
 
       if (game.isComplete(state.game)) {
-        ui.showCompletion(state.game);
+        ui.showCompletion(state.game, ui.isNarrowView());
       } else {
         ui.showIdle(nextHint());
       }
@@ -115,7 +120,7 @@
     ui.hideReward();
     render();
     ui.showIdle(`Neues Spiel — wähle ${state.stages[0].fuseLabel || "Lunte 1"}.`);
-    ui.focusReadyStage();
+    if (!ui.isNarrowView()) ui.focusReadyStage();
   }
 
   document.addEventListener("DOMContentLoaded", init);

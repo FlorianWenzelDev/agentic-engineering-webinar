@@ -6,6 +6,15 @@
 
   function init(elements) {
     els = elements;
+    els.dialogClose.addEventListener("click", closeDialog);
+  }
+
+  function isNarrowView() {
+    return window.matchMedia("(max-width: 780px)").matches;
+  }
+
+  function closeDialog() {
+    if (els.quizDialog.open) els.quizDialog.close();
   }
 
   function createEl(tagName, className, text) {
@@ -104,16 +113,19 @@
     els.reward.textContent = "";
   }
 
-  function showFeedback(text, good) {
-    els.quizFeedback.textContent = text;
-    els.quizFeedback.classList.toggle("good", Boolean(good));
-    els.quizFeedback.hidden = false;
+  function showFeedback(text, good, target) {
+    const element = target || els.quizFeedback;
+    element.textContent = text;
+    element.classList.toggle("good", Boolean(good));
+    element.hidden = false;
   }
 
   function hideFeedback() {
-    els.quizFeedback.hidden = true;
-    els.quizFeedback.textContent = "";
-    els.quizFeedback.classList.remove("good");
+    [els.quizFeedback, els.dialogFeedback].forEach((element) => {
+      element.hidden = true;
+      element.textContent = "";
+      element.classList.remove("good");
+    });
   }
 
   function resetQuiz() {
@@ -123,6 +135,7 @@
   }
 
   function showIdle(text) {
+    closeDialog();
     resetQuiz();
     els.resetButton.disabled = false;
 
@@ -135,8 +148,18 @@
   }
 
   function renderQuestion(stage, state, onAnswer) {
-    resetQuiz();
-    els.quizHeading.textContent = stage.fuseLabel || `Lunte ${stage.stage}`;
+    const narrow = isNarrowView();
+    const targetHeading = narrow ? els.dialogHeading : els.quizHeading;
+    const targetBody = narrow ? els.dialogBody : els.quizBody;
+    const targetFeedback = narrow ? els.dialogFeedback : els.quizFeedback;
+
+    if (narrow) {
+      targetBody.textContent = "";
+      hideFeedback();
+    } else {
+      resetQuiz();
+    }
+    targetHeading.textContent = stage.fuseLabel || `Lunte ${stage.stage}`;
 
     const meta = createEl("div", "quiz-meta");
     const counter = createEl("span");
@@ -176,10 +199,10 @@
           optionButtons.forEach((other) => {
             other.disabled = true;
           });
-          showFeedback("Richtig! Der Funke springt zur nächsten Lunte.", true);
+          showFeedback("Richtig! Der Funke springt zur nächsten Lunte.", true, targetFeedback);
         } else {
           button.classList.add("wrong");
-          showFeedback("Blindgänger! Versuch's noch mal.", false);
+          showFeedback("Blindgänger! Versuch's noch mal.", false, targetFeedback);
         }
       });
 
@@ -189,13 +212,29 @@
       options.append(item);
     });
 
-    els.quizBody.append(meta, question, options);
+    targetBody.append(meta, question, options);
+
+    if (narrow && !els.quizDialog.open) {
+      els.quizDialog.showModal();
+    }
+
     question.focus();
   }
 
-  function showCompletion(state) {
-    resetQuiz();
-    els.quizHeading.textContent = "Batterie";
+  function showCompletion(state, inDialog) {
+    const useDialog = Boolean(inDialog) && isNarrowView();
+    const targetHeading = useDialog ? els.dialogHeading : els.quizHeading;
+    const targetBody = useDialog ? els.dialogBody : els.quizBody;
+
+    if (useDialog) {
+      targetBody.textContent = "";
+      hideFeedback();
+    } else {
+      closeDialog();
+      resetQuiz();
+    }
+
+    targetHeading.textContent = "Batterie";
 
     const wrap = createEl("div", "completion");
     const icon = createEl("span", "completion-icon", "🎇");
@@ -208,7 +247,11 @@
       `Alle ${state.stageCount} Lunten brennen. Das große Mitternachts-Finale kommt in Epic 2.`
     );
     wrap.append(icon, title, message);
-    els.quizBody.append(wrap);
+    targetBody.append(wrap);
+
+    if (useDialog && !els.quizDialog.open) {
+      els.quizDialog.showModal();
+    }
     title.focus();
   }
 
@@ -217,6 +260,7 @@
     renderStages,
     renderProgress,
     focusReadyStage,
+    isNarrowView,
     showReward,
     hideReward,
     showFeedback,

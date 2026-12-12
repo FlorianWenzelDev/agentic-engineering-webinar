@@ -36,6 +36,15 @@
     </main>
   </div>
 
+  <dialog class="quiz-dialog" id="quiz-dialog" aria-labelledby="dialog-heading">
+    <div class="dialog-head">
+      <h2 id="dialog-heading">Lunte</h2>
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Dialog schließen">✕</button>
+    </div>
+    <div id="dialog-body"></div>
+    <p class="feedback" id="dialog-feedback" role="status" aria-live="polite" hidden></p>
+  </dialog>
+
   <script src="js/stages.js"></script>
   <script src="js/config.js"></script>
   <script src="js/storage.js"></script>

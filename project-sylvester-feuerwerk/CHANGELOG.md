@@ -7,4 +7,5 @@
 - Stufen werden nacheinander freigeschaltet; eine Fortschrittsleiste zeigt den Stand
 - Fortschritt übersteht einen Reload (localStorage); „Neues Spiel" setzt ihn nach Rückfrage zurück
 - Stufendaten sind direkt in `js/stages.js` eingebettet — kein json-server nötig, läuft offline und auf statischen Servern
+- Fragen und Abschluss erscheinen auf kleinen Bildschirmen in einem Dialog — die Batterie bleibt im Blick, ohne Scrollen
 - Tastaturbedienung, Fokusführung, Screenreader-Ansagen und reduzierte Animationen
