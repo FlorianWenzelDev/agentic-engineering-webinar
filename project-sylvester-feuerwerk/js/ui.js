@@ -155,6 +155,10 @@
 
     if (narrow) {
       targetBody.textContent = "";
+      if (els.quizBody.querySelector(".options")) {
+        els.quizBody.textContent = "";
+        els.quizHeading.textContent = "Quiz";
+      }
       hideFeedback();
     } else {
       resetQuiz();
@@ -172,11 +176,11 @@
     meta.append(counter, type);
 
     const question = createEl("p", "question", stage.question);
-    question.id = "quiz-question";
+    question.id = narrow ? "dialog-question" : "quiz-question";
     question.tabIndex = -1;
 
     const options = createEl("ul", "options");
-    options.setAttribute("aria-labelledby", "quiz-question");
+    options.setAttribute("aria-labelledby", question.id);
 
     const optionButtons = [];
     let answered = false;
@@ -221,21 +225,7 @@
     question.focus();
   }
 
-  function showCompletion(state, inDialog) {
-    const useDialog = Boolean(inDialog) && isNarrowView();
-    const targetHeading = useDialog ? els.dialogHeading : els.quizHeading;
-    const targetBody = useDialog ? els.dialogBody : els.quizBody;
-
-    if (useDialog) {
-      targetBody.textContent = "";
-      hideFeedback();
-    } else {
-      closeDialog();
-      resetQuiz();
-    }
-
-    targetHeading.textContent = "Batterie";
-
+  function createCompletion(state) {
     const wrap = createEl("div", "completion");
     const icon = createEl("span", "completion-icon", "🎇");
     icon.setAttribute("aria-hidden", "true");
@@ -247,12 +237,29 @@
       `Alle ${state.stageCount} Lunten brennen. Das große Mitternachts-Finale kommt in Epic 2.`
     );
     wrap.append(icon, title, message);
-    targetBody.append(wrap);
+    return wrap;
+  }
 
-    if (useDialog && !els.quizDialog.open) {
-      els.quizDialog.showModal();
+  function showCompletion(state, inDialog) {
+    const useDialog = Boolean(inDialog) && isNarrowView();
+
+    if (!useDialog) closeDialog();
+
+    resetQuiz();
+    els.quizHeading.textContent = "Batterie";
+    const panelWrap = createCompletion(state);
+    els.quizBody.append(panelWrap);
+
+    if (useDialog) {
+      els.dialogBody.textContent = "";
+      els.dialogHeading.textContent = "Batterie";
+      const dialogWrap = createCompletion(state);
+      els.dialogBody.append(dialogWrap);
+      if (!els.quizDialog.open) els.quizDialog.showModal();
+      dialogWrap.querySelector(".completion-title").focus();
+    } else {
+      panelWrap.querySelector(".completion-title").focus();
     }
-    title.focus();
   }
 
   root.BatteryUI = {
