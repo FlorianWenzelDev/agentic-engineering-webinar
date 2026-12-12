@@ -157,7 +157,22 @@ body::before {
   cursor: not-allowed;
 }
 
-.btn:focus-visible,
+.btn.primary {
+  color: #201708;
+  border-color: transparent;
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+  box-shadow: 0 10px 24px rgba(244, 199, 106, 0.28);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #fff1cf, #ffd98d);
+  border-color: transparent;
+}
+
+.btn.primary:focus-visible,
+.text-input:focus-visible,
+.speed-target:focus-visible,
+.memory-card:focus-visible,
 .stage.ready:focus-visible,
 .options button:focus-visible,
 .question:focus-visible {
@@ -696,7 +711,7 @@ body::before {
 
 .speed-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
   gap: 10px;
 }
 
@@ -759,7 +774,7 @@ body::before {
   border-radius: var(--radius);
   border: 1px solid var(--line);
   background: var(--panel-2);
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   font: inherit;
   font-size: clamp(24px, 6vw, 34px);
   font-weight: 700;

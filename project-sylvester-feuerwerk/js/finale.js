@@ -18,7 +18,7 @@
     { at: 2.9, x: 0.9, y: 0.27, c: COLORS.ember, r: 0.1 },
     { at: 3.9, x: 0.5, y: 0.24, c: COLORS.gold, r: 0.3 },
     { at: 5.0, x: 0.33, y: 0.15, c: COLORS.goldSoft, r: 0.14 },
-    { at: 5.6, x: 0.69, y: 0.16, c: COLORS.green, r: 0.12 },
+    { at: 5.6, x: 0.69, y: 0.16, c: COLORS.emberSoft, r: 0.12 },
     { at: 6.8, x: 0.5, y: 0.27, c: COLORS.gold, r: 0.34 },
     { at: 7.6, x: 0.2, y: 0.2, c: COLORS.ember, r: 0.15 },
     { at: 8.1, x: 0.8, y: 0.21, c: COLORS.goldSoft, r: 0.15 }
