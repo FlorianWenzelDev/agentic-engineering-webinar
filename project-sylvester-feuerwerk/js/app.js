@@ -67,7 +67,11 @@
       state.token += 1;
 
       render();
-      ui.showIdle(`Wähle ${stages[0].fuseLabel || "Lunte 1"}, um zu starten.`);
+      if (game.isComplete(state.game)) {
+        ui.showCompletion(state.game);
+      } else {
+        ui.showIdle(nextHint());
+      }
     } catch (error) {
       console.error("Stufen konnten nicht geladen werden:", error);
       ui.showError(

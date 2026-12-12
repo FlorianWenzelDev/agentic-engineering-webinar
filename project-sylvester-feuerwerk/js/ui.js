@@ -15,7 +15,7 @@
     return element;
   }
 
-  function stateDetails(stage, state, solved, ready, isFinale) {
+  function stateDetails(solved, ready, isFinale) {
     if (isFinale) {
       if (solved) return { status: "fired", icon: "✓", label: "Finale gezündet" };
       if (ready) return { status: "ready", icon: "🔥", label: "Finale – zünden" };
@@ -36,7 +36,7 @@
       const isFinale = stage.stage === state.stageCount;
       const solved = game.isSolved(state, stage.stage);
       const ready = game.isStageReady(state, stage.stage);
-      const details = stateDetails(stage, state, solved, ready, isFinale);
+      const details = stateDetails(solved, ready, isFinale);
 
       const item = document.createElement("li");
       const button = document.createElement("button");
