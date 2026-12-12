@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variante B – Glossy/Modern</title>
+<style>
+  :root {
+    --bg-1: #1b1038;
+    --bg-2: #2a1a55;
+    --bg-3: #0b1233;
+    --ink: #f4f1ff;
+    --ink-soft: #b7b0d9;
+    --card: rgba(255,255,255,.07);
+    --card-line: rgba(255,255,255,.14);
+    --gold: #ffd35c;
+    --gold-2: #f0a12e;
+    --red: #ff5a67;
+    --red-2: #c92f45;
+    --green: #46e08a;
+    --green-2: #1f9a55;
+    --locked: #4b4a75;
+  }
+  * { box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(255,211,92,.10), transparent 60%),
+      radial-gradient(900px 500px at 10% 110%, rgba(255,90,103,.09), transparent 60%),
+      linear-gradient(160deg, var(--bg-1), var(--bg-2) 45%, var(--bg-3));
+    background-attachment: fixed;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 15% 22%, rgba(255,255,255,.9) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 72% 14%, rgba(255,227,160,.8) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 45% 8%, rgba(255,255,255,.7) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 88% 48%, rgba(255,255,255,.65) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 28% 64%, rgba(200,210,255,.6) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 62% 88%, rgba(255,255,255,.5) 50%, transparent 51%);
+    pointer-events: none;
+  }
+  .shell {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 24px 16px 56px;
+  }
+  header.hud {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding: 14px 20px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+    border: 1px solid var(--card-line);
+    box-shadow: 0 14px 34px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.18);
+    backdrop-filter: blur(10px);
+    margin-bottom: 22px;
+  }
+  .logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.3px;
+    background: linear-gradient(180deg, #fff8de, var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 14px rgba(255,211,92,.25);
+  }
+  .logo span {
+    background: linear-gradient(180deg, #ffb3b9, var(--red));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hud-spacer { flex: 1; }
+  .coins {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gold);
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255,211,92,.10);
+    border: 1px solid rgba(255,211,92,.25);
+  }
+  .coin {
+    width: 17px; height: 17px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff5c4, var(--gold) 45%, var(--gold-2));
+    box-shadow: 0 0 10px rgba(255,211,92,.55), inset 0 -2px 3px rgba(120,70,0,.35);
+  }
+  button.pill {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 11px 18px;
+    border-radius: 14px;
+    border: 0;
+    color: #2a1105;
+    background: linear-gradient(180deg, #ffe08a, var(--gold) 55%, var(--gold-2));
+    box-shadow: 0 6px 16px rgba(255,170,60,.28), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(120,70,0,.25);
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  button.pill:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(255,170,60,.35), inset 0 1px 0 rgba(255,255,255,.7); }
+  button.pill:active { transform: translateY(1px); }
+  button.pill.ghost {
+    color: var(--ink);
+    background: rgba(255,255,255,.08);
+    border: 1px solid var(--card-line);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) minmax(330px, 1.1fr);
+    gap: 22px;
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  .panel {
+    padding: 20px;
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.035));
+    border: 1px solid var(--card-line);
+    box-shadow: 0 20px 44px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.16);
+    backdrop-filter: blur(12px);
+  }
+  .panel h2 {
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .stage-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column-reverse; /* Stufe 1 unten, Finale oben */
+    gap: 9px;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 16px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.09);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .stage .idx {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--ink-soft);
+    background: rgba(0,0,0,.28);
+    border-radius: 9px;
+    padding: 4px 0;
+  }
+  .fuse {
+    position: relative;
+    height: 20px;
+    border-radius: 999px;
+    background: rgba(0,0,0,.30);
+    border: 1px solid rgba(255,255,255,.10);
+    overflow: hidden;
+  }
+  .fuse::after {
+    content: "";
+    position: absolute;
+    top: 2px; bottom: 2px; left: 2px;
+    width: 16%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #6d6c96, #45446c);
+  }
+  .stage .label {
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 92px;
+    text-align: right;
+    color: var(--ink-soft);
+  }
+  .stage.locked { opacity: .5; }
+  .stage.ready {
+    background: linear-gradient(180deg, rgba(255,211,92,.14), rgba(255,211,92,.05));
+    border-color: rgba(255,211,92,.4);
+    box-shadow: 0 0 22px rgba(255,211,92,.18), inset 0 1px 0 rgba(255,255,255,.18);
+  }
+  .stage.ready .fuse::after {
+    width: 40%;
+    background: linear-gradient(180deg, #ffe9a3, var(--gold) 55%, var(--gold-2));
+    box-shadow: 0 0 12px rgba(255,211,92,.75);
+    animation: glow 1.5s ease-in-out infinite;
+  }
+  .stage.ready .label { color: var(--gold); }
+  .stage.fired .fuse::after {
+    width: 100%;
+    background: linear-gradient(180deg, #ff9aa2, var(--red) 60%, var(--red-2));
+    box-shadow: 0 0 10px rgba(255,90,103,.5);
+  }
+  .stage.fired .label { color: #ffaab2; }
+  .stage.finale {
+    background: linear-gradient(180deg, rgba(255,211,92,.20), rgba(255,150,40,.06));
+    border-color: rgba(255,211,92,.55);
+    box-shadow: 0 0 26px rgba(255,195,70,.25), inset 0 1px 0 rgba(255,255,255,.2);
+  }
+  .stage.finale .idx {
+    color: #3a1c00;
+    background: linear-gradient(180deg, #ffe9a3, var(--gold) 60%, var(--gold-2));
+  }
+  @keyframes glow { 50% { filter: brightness(1.35); } }
+
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 12px;
+  }
+  .quiz-meta b { color: var(--gold); }
+  .question {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.45;
+    margin: 0 0 18px;
+  }
+  .options {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .options button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 13px 14px;
+    border-radius: 15px;
+    color: var(--ink);
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.13);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.10);
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .options button:hover { transform: translateY(-1px); background: rgba(255,255,255,.10); }
+  .options button .key {
+    flex: 0 0 auto;
+    width: 26px; height: 26px;
+    line-height: 26px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 9px;
+    color: #351a00;
+    background: linear-gradient(180deg, #ffe9a3, var(--gold) 60%, var(--gold-2));
+  }
+  .options button.correct {
+    border-color: rgba(70,224,138,.65);
+    background: linear-gradient(180deg, rgba(70,224,138,.18), rgba(70,224,138,.05));
+    box-shadow: 0 0 18px rgba(70,224,138,.18), inset 0 1px 0 rgba(255,255,255,.16);
+  }
+  .options button.correct .key { background: linear-gradient(180deg, #baffd3, var(--green) 60%, var(--green-2)); }
+  .options button.wrong {
+    border-color: rgba(255,90,103,.6);
+    background: linear-gradient(180deg, rgba(255,90,103,.16), rgba(255,90,103,.04));
+  }
+  .options button.wrong .key { background: linear-gradient(180deg, #ffb3b9, var(--red) 60%, var(--red-2)); }
+  .feedback {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffc2c8;
+    background: rgba(255,90,103,.12);
+    border: 1px solid rgba(255,90,103,.35);
+  }
+  .feedback.good { color: #b9ffd3; background: rgba(70,224,138,.12); border-color: rgba(70,224,138,.35); }
+  .hint {
+    margin-top: 22px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hud">
+      <div class="logo">Sylvester-<span>Batterie</span></div>
+      <div class="hud-spacer"></div>
+      <div class="coins"><span class="coin"></span> Zündungen 4 / 12</div>
+      <button class="pill ghost">Neues Spiel</button>
+    </header>
+
+    <div class="layout">
+      <section class="panel" aria-label="Feuerwerksbatterie">
+        <h2>Batterie</h2>
+        <ol class="stage-list">
+          <li class="stage fired"><span class="idx">01</span><span class="fuse"></span><span class="label">Gezündet</span></li>
+          <li class="stage fired"><span class="idx">02</span><span class="fuse"></span><span class="label">Gezündet</span></li>
+          <li class="stage fired"><span class="idx">03</span><span class="fuse"></span><span class="label">Gezündet</span></li>
+          <li class="stage fired"><span class="idx">04</span><span class="fuse"></span><span class="label">Gezündet</span></li>
+          <li class="stage ready"><span class="idx">05</span><span class="fuse"></span><span class="label">Bereit</span></li>
+          <li class="stage locked"><span class="idx">06</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked"><span class="idx">07</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked"><span class="idx">08</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked"><span class="idx">09</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked"><span class="idx">10</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked"><span class="idx">11</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked finale"><span class="idx">12</span><span class="fuse"></span><span class="label">Finale</span></li>
+        </ol>
+      </section>
+
+      <section class="panel" aria-label="Quizfrage">
+        <h2>Lunte 5</h2>
+        <div class="quiz-meta"><span>Frage <b>5</b> von 12</span><span>Multiple Choice</span></div>
+        <p class="question">Welches Land feiert den Jahreswechsel traditionell als erstes?</p>
+        <ul class="options">
+          <li><button><span class="key">A</span>Australien</button></li>
+          <li><button><span class="key">B</span>Neuseeland</button></li>
+          <li><button class="wrong"><span class="key">C</span>Fidschi</button></li>
+          <li><button class="correct"><span class="key">D</span>Kiribati (Line Islands)</button></li>
+        </ul>
+        <p class="feedback">Blindgänger! Versuch's noch mal.</p>
+        <p class="hint">Mockup B · Glossy/Modern im „New Super Mario Bros."-Stil (statisch)</p>
+      </section>
+    </div>
+  </div>
+</body>
+</html>

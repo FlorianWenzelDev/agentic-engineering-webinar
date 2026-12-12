@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Variante A – 8-Bit-Retro</title>
+<style>
+  :root {
+    --sky: #0a0d24;
+    --sky-2: #131740;
+    --ink: #fff4d6;
+    --panel: #171b42;
+    --panel-2: #101331;
+    --brick: #b23a2e;
+    --brick-dark: #7e241c;
+    --gold: #ffd447;
+    --gold-dark: #c98f1e;
+    --green: #3ecf5a;
+    --green-dark: #1f8a34;
+    --locked: #454b74;
+    --locked-2: #333861;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    font-family: "Courier New", ui-monospace, monospace;
+    background: var(--sky);
+    color: var(--ink);
+    image-rendering: pixelated;
+    -webkit-font-smoothing: none;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 78% 12%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(2px 2px at 55% 6%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 30% 42%, #cfd8ff 50%, transparent 51%),
+      radial-gradient(2px 2px at 88% 55%, #fff 50%, transparent 51%),
+      radial-gradient(2px 2px at 8% 72%, #ffe9a8 50%, transparent 51%),
+      radial-gradient(2px 2px at 65% 82%, #cfd8ff 50%, transparent 51%);
+    pointer-events: none;
+  }
+  .shell {
+    position: relative;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+  header.hud {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    background: var(--panel-2);
+    border: 4px solid #000;
+    box-shadow: 6px 6px 0 rgba(0,0,0,.55);
+    margin-bottom: 20px;
+  }
+  .logo {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 3px 3px 0 #000;
+    color: var(--gold);
+  }
+  .logo span { color: var(--brick); }
+  .hud-spacer { flex: 1; }
+  .coins {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  .coin {
+    width: 18px;
+    height: 18px;
+    background: var(--gold);
+    border: 3px solid #000;
+    box-shadow: inset -3px -3px 0 var(--gold-dark);
+  }
+  button.pixel {
+    font-family: inherit;
+    font-size: 13px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    background: var(--brick);
+    color: var(--ink);
+    border: 4px solid #000;
+    box-shadow: 4px 4px 0 rgba(0,0,0,.6);
+    cursor: pointer;
+  }
+  button.pixel:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 rgba(0,0,0,.6); }
+  button.pixel:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(0,0,0,.6); }
+  button.pixel.green { background: var(--green-dark); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(300px, 1fr) minmax(320px, 1.15fr);
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 760px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+
+  .battery {
+    padding: 16px;
+    background: var(--panel);
+    border: 4px solid #000;
+    box-shadow: 6px 6px 0 rgba(0,0,0,.55);
+  }
+  .battery h2, .quiz h2 {
+    margin: 0 0 12px;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .stage-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column-reverse; /* Stufe 1 unten, Finale oben */
+    gap: 6px;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px;
+    background: var(--panel-2);
+    border: 3px solid #000;
+  }
+  .stage .idx {
+    font-size: 12px;
+    color: var(--gold);
+    text-align: center;
+    background: #000;
+    padding: 3px 0;
+  }
+  .fuse {
+    position: relative;
+    height: 16px;
+    background: var(--locked-2);
+    border: 2px solid #000;
+    overflow: hidden;
+  }
+  .fuse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 14%;
+    background: var(--locked);
+    border-right: 2px solid #000;
+  }
+  .stage .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    min-width: 88px;
+  }
+  .stage.locked { opacity: .55; }
+  .stage.ready .fuse { background: #4a3b12; }
+  .stage.ready .fuse::after {
+    width: 34%;
+    background: var(--gold);
+    animation: pulse 0.9s steps(2, end) infinite;
+  }
+  .stage.ready .label { color: var(--gold); }
+  .stage.fired .fuse { background: #47120d; }
+  .stage.fired .fuse::after {
+    width: 100%;
+    background: var(--brick);
+    box-shadow: inset 0 0 0 2px #ff8a5c;
+  }
+  .stage.fired .label { color: #ff9b7a; }
+  .stage.finale {
+    border-color: var(--gold);
+    background: #241c07;
+    box-shadow: 0 0 0 3px #000, 0 0 14px rgba(255,212,71,.35);
+  }
+  .stage.finale .idx { color: #000; background: var(--gold); }
+
+  @keyframes pulse { 50% { opacity: .45; } }
+
+  .quiz {
+    padding: 16px;
+    background: var(--panel);
+    border: 4px solid #000;
+    box-shadow: 6px 6px 0 rgba(0,0,0,.55);
+  }
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+  .question {
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 0 0 14px;
+    text-shadow: 2px 2px 0 #000;
+  }
+  .options {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .options button {
+    width: 100%;
+    text-align: left;
+    font-family: inherit;
+    font-size: 13px;
+    padding: 12px;
+    background: var(--panel-2);
+    color: var(--ink);
+    border: 3px solid #000;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 rgba(0,0,0,.55);
+  }
+  .options button:hover { background: #232858; }
+  .options button .key {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    background: var(--brick);
+    border: 2px solid #000;
+    margin-right: 10px;
+    font-size: 12px;
+  }
+  .options button.correct { border-color: var(--green); box-shadow: 3px 3px 0 #0a3a14, 0 0 10px rgba(62,207,90,.4); }
+  .options button.wrong { border-color: #ff4d4d; background: #3a1313; }
+  .feedback {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border: 3px solid #000;
+    background: #2a1010;
+    color: #ffb3a7;
+    font-size: 12px;
+    text-transform: uppercase;
+  }
+  .feedback.good { background: #0f2c17; color: #a8f0b8; border-color: var(--green-dark); }
+  .hint {
+    margin-top: 20px;
+    font-size: 11px;
+    color: #9aa2c8;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hud">
+      <div class="logo">Sylvester-<span>Batterie</span></div>
+      <div class="hud-spacer"></div>
+      <div class="coins"><span class="coin"></span> Zündungen 4 / 12</div>
+      <button class="pixel">Neues Spiel</button>
+    </header>
+
+    <div class="layout">
+      <section class="battery" aria-label="Feuerwerksbatterie">
+        <h2>Batterie</h2>
+        <ol class="stage-list">
+          <!-- Stufe 1 unten (column-reverse dreht die Reihenfolge) -->
+          <li class="stage fired"><span class="idx">01</span><span class="fuse"></span><span class="label">Gezündet</span></li>
+          <li class="stage fired"><span class="idx">02</span><span class="fuse"></span><span class="label">Gezündet</span></li>
+          <li class="stage fired"><span class="idx">03</span><span class="fuse"></span><span class="label">Gezündet</span></li>
+          <li class="stage fired"><span class="idx">04</span><span class="fuse"></span><span class="label">Gezündet</span></li>
+          <li class="stage ready"><span class="idx">05</span><span class="fuse"></span><span class="label">Bereit</span></li>
+          <li class="stage locked"><span class="idx">06</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked"><span class="idx">07</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked"><span class="idx">08</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked"><span class="idx">09</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked"><span class="idx">10</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked"><span class="idx">11</span><span class="fuse"></span><span class="label">Verriegelt</span></li>
+          <li class="stage locked finale"><span class="idx">12</span><span class="fuse"></span><span class="label">Finale</span></li>
+        </ol>
+      </section>
+
+      <section class="quiz" aria-label="Quizfrage">
+        <h2>Lunte 5</h2>
+        <div class="quiz-meta"><span>Frage 5 von 12</span><span>Multiple Choice</span></div>
+        <p class="question">Welches Land feiert den Jahreswechsel traditionell als erstes?</p>
+        <ul class="options">
+          <li><button><span class="key">A</span>Australien</button></li>
+          <li><button><span class="key">B</span>Neuseeland</button></li>
+          <li><button class="wrong"><span class="key">C</span>Fidschi</button></li>
+          <li><button class="correct"><span class="key">D</span>Kiribati (Line Islands)</button></li>
+        </ul>
+        <p class="feedback">Blindgänger! Versuch's noch mal.</p>
+        <p class="hint">Mockup A · 8-Bit-Retro im Super-Mario-Stil (statisch)</p>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
