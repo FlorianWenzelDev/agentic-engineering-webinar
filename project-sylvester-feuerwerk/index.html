@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="Zünde die zwölf Lunten der Sylvester-Batterie — eine Frage pro Lunte, Stufe für Stufe bis zum Finale.">
+  <title>Sylvester-Batterie</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="hud">
+      <h1 class="logo"><span aria-hidden="true">🎆</span> Sylvester-<em>Batterie</em></h1>
+      <div class="hud-spacer"></div>
+      <div class="progress" id="progress" role="status" aria-live="polite">
+        <span class="progress-bar" id="progress-bar" aria-hidden="true"></span>
+        <span class="progress-text" id="progress-text">0 / 0</span>
+      </div>
+      <button class="btn" id="reset-button" type="button">Neues Spiel</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel" aria-labelledby="battery-heading">
+        <h2 id="battery-heading">Die Batterie</h2>
+        <ol class="stage-list" id="stage-list"></ol>
+        <p class="reward" id="reward" role="status" aria-live="polite" hidden></p>
+      </section>
+
+      <section class="panel quiz" aria-labelledby="quiz-heading">
+        <h2 id="quiz-heading">Quiz</h2>
+        <div id="quiz-body"></div>
+        <p class="feedback" id="quiz-feedback" role="status" aria-live="polite" hidden></p>
+      </section>
+    </main>
+  </div>
+
+  <div class="error-overlay" id="error-overlay" hidden>
+    <div class="error-card" role="alert" aria-labelledby="error-title">
+      <span class="error-icon" aria-hidden="true">⚠️</span>
+      <h2 id="error-title">Backend nicht erreichbar</h2>
+      <p>Die Stufen konnten nicht geladen werden. Starte den json-server im Projektordner:</p>
+      <pre><code>npm run backend</code></pre>
+      <p class="error-detail" id="error-detail"></p>
+      <button class="btn primary" id="retry-button" type="button">Erneut versuchen</button>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
