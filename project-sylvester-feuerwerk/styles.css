@@ -169,7 +169,7 @@ body::before {
   border-color: transparent;
 }
 
-.btn.primary:focus-visible,
+.btn:focus-visible,
 .text-input:focus-visible,
 .speed-target:focus-visible,
 .memory-card:focus-visible,

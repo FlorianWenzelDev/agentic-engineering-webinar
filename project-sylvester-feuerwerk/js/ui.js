@@ -184,11 +184,6 @@
     els.gateBanner.hidden = false;
   }
 
-  function hideGateBanner() {
-    els.gateBanner.textContent = "";
-    els.gateBanner.hidden = true;
-  }
-
   /* ---------- Gemeinsame Bausteine einer Frage ---------- */
 
   function buildMeta(stage, state) {
@@ -416,7 +411,10 @@
       showFeedback(message, false, feedback);
       restartId = window.setTimeout(() => {
         restartId = null;
-        if (!solved) startRound();
+        if (solved) return;
+        startRound();
+        const first = grid.querySelector("button");
+        if (first) first.focus();
       }, 1400);
     }
 
@@ -446,6 +444,9 @@
       stopTimer();
       clearRestart();
       clickIndex = 0;
+      feedback.hidden = true;
+      feedback.textContent = "";
+      feedback.classList.remove("good");
       expected = sampleNumbers(stage.targetCount, stage.maxNumber).sort((a, b) => a - b);
 
       grid.textContent = "";
@@ -718,7 +719,6 @@
     hideFeedback,
     showIdle,
     showGateBanner,
-    hideGateBanner,
     renderQuestion,
     showCompletion
   };

@@ -41,6 +41,7 @@
   let startTime = 0;
   let onCloseCb = null;
   let resizeBound = false;
+  let staticMode = false;
 
   function ensureEls() {
     if (els) return els;
@@ -92,6 +93,7 @@
     els.canvas.width = Math.round(width * dpr);
     els.canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (staticMode) drawStatic();
   }
 
   function toRgba(hex, alpha) {
@@ -110,7 +112,7 @@
     const radius = burst.r * Math.min(width, height) * ease;
     const fade =
       age < 0.12 ? age / 0.12 : Math.max(0, 1 - (age - 1.1) / (BURST_LIFE - 1.1));
-    const alpha = Math.max(0, fade);
+    const alpha = Math.min(1, Math.max(0, fade));
     const cx = burst.x * width;
     const cy = burst.y * height;
 
@@ -193,6 +195,7 @@
   }
 
   function startAnimation() {
+    staticMode = false;
     els.countdown.textContent = "";
     startTime = window.performance.now();
     played = new Set();
@@ -206,6 +209,7 @@
     clearTimers();
     ctx.clearRect(0, 0, width, height);
     els.greeting.hidden = true;
+    staticMode = reduce;
 
     if (reduce) {
       drawStatic();
@@ -318,7 +322,7 @@
     onCloseCb = typeof settings.onClose === "function" ? settings.onClose : null;
 
     if (typeof settings.stageCount === "number") {
-      els.eyebrow.textContent = `Alle ${settings.stageCount} Lunten gezündet`;
+      els.eyebrow.textContent = `${settings.stageCount} von ${settings.stageCount} Lunten gezündet`;
     }
 
     soundOn = false;
@@ -341,6 +345,7 @@
     stopAnimation();
     clearTimers();
     played = new Set();
+    staticMode = false;
     if (resizeBound) {
       root.removeEventListener("resize", resizeCanvas);
       resizeBound = false;
