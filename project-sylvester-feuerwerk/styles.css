@@ -158,16 +158,6 @@ body::before {
   cursor: not-allowed;
 }
 
-.btn.primary {
-  color: #2b1a00;
-  border-color: transparent;
-  background: linear-gradient(180deg, var(--gold-soft), var(--gold) 60%, var(--gold-dark));
-}
-
-.btn.primary:hover:not(:disabled) {
-  background: linear-gradient(180deg, #fff0c9, var(--gold-soft) 60%, var(--gold));
-}
-
 .btn:focus-visible,
 .stage.ready:focus-visible,
 .options button:focus-visible,
@@ -513,62 +503,6 @@ body::before {
 .completion-text {
   margin: 0;
   color: var(--ink-soft);
-}
-
-/* ---------- Fehler-Overlay ---------- */
-.error-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 10;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(6, 9, 18, 0.78);
-}
-
-.error-card {
-  max-width: 460px;
-  padding: 24px;
-  border-radius: var(--radius-panel);
-  background: var(--panel);
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-  text-align: center;
-}
-
-.error-icon {
-  font-size: 34px;
-}
-
-.error-card h2 {
-  margin: 10px 0 8px;
-  font-size: 20px;
-}
-
-.error-card p {
-  margin: 0 0 12px;
-  color: var(--ink-soft);
-}
-
-.error-card pre {
-  margin: 0 0 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(0, 0, 0, 0.35);
-  border: 1px solid var(--line);
-  text-align: left;
-}
-
-.error-card code {
-  font-family: "Cascadia Code", "Consolas", monospace;
-  font-size: 13px;
-  color: var(--gold-soft);
-}
-
-.error-detail {
-  font-size: 13px;
-  color: var(--ink-faint);
-  word-break: break-word;
 }
 
 /* ---------- Responsive ---------- */

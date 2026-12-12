@@ -4,7 +4,6 @@
   const game = root.BatteryGame;
   const storage = root.BatteryStorage;
   const ui = root.BatteryUI;
-  const config = root.APP_CONFIG;
 
   const state = {
     stages: [],
@@ -16,8 +15,7 @@
 
   function init() {
     els = {
-      resetButton: document.getElementById("reset-button"),
-      retryButton: document.getElementById("retry-button")
+      resetButton: document.getElementById("reset-button")
     };
 
     ui.init({
@@ -29,56 +27,25 @@
       quizHeading: document.getElementById("quiz-heading"),
       quizBody: document.getElementById("quiz-body"),
       quizFeedback: document.getElementById("quiz-feedback"),
-      resetButton: els.resetButton,
-      errorOverlay: document.getElementById("error-overlay"),
-      errorDetail: document.getElementById("error-detail"),
-      retryButton: els.retryButton
+      resetButton: els.resetButton
     });
 
     els.resetButton.addEventListener("click", resetGame);
-    els.retryButton.addEventListener("click", loadStages);
 
-    loadStages();
-  }
+    const stages = game.validateStages(root.STAGE_DATA);
+    if (!stages) {
+      ui.showIdle("Die Stufendaten fehlen oder sind ungültig.");
+      return;
+    }
 
-  async function loadStages() {
-    ui.hideError();
-    ui.showLoading();
+    state.stages = stages;
+    state.game = game.createState(stages.length, storage.readFired());
 
-    state.stages = [];
-    state.game = null;
-
-    try {
-      const response = await fetch(`${config.backendUrl}${config.stagesPath}`, {
-        headers: { Accept: "application/json" }
-      });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-
-      const data = await response.json();
-      const stages = game.validateStages(data);
-      if (!stages) {
-        throw new Error("Die Stufendaten sind unvollständig oder ungültig.");
-      }
-
-      state.stages = stages;
-      state.game = game.createState(stages.length, storage.readFired());
-      state.token += 1;
-
-      render();
-      if (game.isComplete(state.game)) {
-        ui.showCompletion(state.game);
-      } else {
-        ui.showIdle(nextHint());
-      }
-    } catch (error) {
-      console.error("Stufen konnten nicht geladen werden:", error);
-      ui.showError(
-        error && error.message
-          ? `Technischer Hinweis: ${error.message}`
-          : "Unbekannter Fehler beim Laden der Stufen."
-      );
+    render();
+    if (game.isComplete(state.game)) {
+      ui.showCompletion(state.game);
+    } else {
+      ui.showIdle(nextHint());
     }
   }
 

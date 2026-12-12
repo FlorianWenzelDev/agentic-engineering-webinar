@@ -6,5 +6,5 @@
 - Multiple-Choice-Quiz für alle Stufen mit Blindgänger-Feedback und kleiner Belohnung
 - Stufen werden nacheinander freigeschaltet; eine Fortschrittsleiste zeigt den Stand
 - Fortschritt übersteht einen Reload (localStorage); „Neues Spiel" setzt ihn nach Rückfrage zurück
-- Stufendaten kommen aus `backend/db.json`; ohne laufenden json-server erscheint ein Hinweis mit Startbefehl
+- Stufendaten sind direkt in `js/stages.js` eingebettet — kein json-server nötig, läuft offline und auf statischen Servern
 - Tastaturbedienung, Fokusführung, Screenreader-Ansagen und reduzierte Animationen

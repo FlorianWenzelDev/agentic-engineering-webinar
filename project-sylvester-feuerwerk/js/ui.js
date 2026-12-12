@@ -122,19 +122,6 @@
     hideFeedback();
   }
 
-  function showLoading() {
-    resetQuiz();
-    els.stageList.textContent = "";
-    els.stageList.setAttribute("aria-busy", "true");
-    els.progressBar.textContent = "";
-    els.progressText.textContent = "…";
-    els.reward.hidden = true;
-    els.resetButton.disabled = true;
-
-    const message = createEl("p", "quiz-idle", "Lade Stufen …");
-    els.quizBody.append(message);
-  }
-
   function showIdle(text) {
     resetQuiz();
     els.resetButton.disabled = false;
@@ -225,16 +212,6 @@
     title.focus();
   }
 
-  function showError(message) {
-    els.errorDetail.textContent = message;
-    els.errorOverlay.hidden = false;
-    els.retryButton.focus();
-  }
-
-  function hideError() {
-    els.errorOverlay.hidden = true;
-  }
-
   root.BatteryUI = {
     init,
     renderStages,
@@ -244,11 +221,8 @@
     hideReward,
     showFeedback,
     hideFeedback,
-    showLoading,
     showIdle,
     renderQuestion,
-    showCompletion,
-    showError,
-    hideError
+    showCompletion
   };
 })(window);
