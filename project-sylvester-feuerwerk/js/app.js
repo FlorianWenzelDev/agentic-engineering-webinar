@@ -4,10 +4,13 @@
   const game = root.BatteryGame;
   const storage = root.BatteryStorage;
   const ui = root.BatteryUI;
+  const countdown = root.BatteryCountdown;
+  const finale = root.BatteryFinale;
 
   const state = {
     stages: [],
     game: null,
+    gate: null,
     token: 0,
     activeStage: null,
     questionOpen: false
@@ -26,6 +29,7 @@
       progressText: document.getElementById("progress-text"),
       progress: document.getElementById("progress"),
       reward: document.getElementById("reward"),
+      gateBanner: document.getElementById("gate-banner"),
       quizHeading: document.getElementById("quiz-heading"),
       quizBody: document.getElementById("quiz-body"),
       quizFeedback: document.getElementById("quiz-feedback"),
@@ -53,6 +57,8 @@
       narrowQuery.addListener(handleViewportChange);
     }
 
+    state.gate = countdown.evaluate(root.APP_CONFIG || {}, new Date());
+
     const stages = game.validateStages(root.STAGE_DATA);
     if (!stages) {
       ui.showIdle("Die Stufendaten fehlen oder sind ungültig.");
@@ -63,20 +69,31 @@
     state.game = game.createState(stages.length, storage.readFired());
 
     render();
-    if (game.isComplete(state.game)) {
-      ui.showCompletion(state.game, ui.isNarrowView());
+    if (state.gate.locked) {
+      ui.showGateBanner(state.gate.message);
+      ui.showIdle("Heute bleibt die Batterie verriegelt — schau am 31.12. oder 1.1. wieder vorbei.");
+    } else if (game.isComplete(state.game)) {
+      ui.showCompletion(state.game, ui.isNarrowView(), openFinale);
     } else {
       ui.showIdle(nextHint());
     }
   }
 
+  function effectiveGame() {
+    if (!state.game) return null;
+    if (!state.gate || !state.gate.locked) return state.game;
+    // Datums-Sperre: Fortschritt bleibt, aber keine Stufe ist zündbar.
+    return { ...state.game, readyStage: null };
+  }
+
   function render() {
-    ui.renderStages(state.stages, state.game, selectStage);
+    ui.renderStages(state.stages, effectiveGame(), selectStage);
     ui.renderProgress(state.game);
   }
 
   function selectStage(stageNumber) {
-    if (!state.game || !game.isStageReady(state.game, stageNumber)) return;
+    if (!state.game || (state.gate && state.gate.locked)) return;
+    if (!game.isStageReady(state.game, stageNumber)) return;
 
     const stage = state.stages[stageNumber - 1];
     if (!stage) return;
@@ -87,19 +104,23 @@
     state.questionOpen = true;
 
     ui.hideReward();
-    ui.renderQuestion(stage, state.game, (optionIndex) =>
-      answerStage(stage, stageNumber, optionIndex, token)
-    );
+    ui.renderQuestion(stage, state.game, {
+      onSolved: (meta) => solveStage(stageNumber, token, meta)
+    });
   }
 
-  function answerStage(stage, stageNumber, optionIndex, token) {
-    if (!state.game || !game.isStageReady(state.game, stageNumber)) return false;
-    if (!game.isCorrect(stage, optionIndex)) return false;
+  function solveStage(stageNumber, token, meta) {
+    if (state.token !== token) return;
+    if (!state.game || !game.isStageReady(state.game, stageNumber)) return;
+
+    const stage = state.stages[stageNumber - 1];
+    if (!stage) return;
 
     state.game = game.markFired(state.game, stageNumber);
     storage.saveFired(state.game.fired);
 
-    ui.showReward(stage.reward);
+    const helped = Boolean(meta && meta.helped);
+    ui.showReward(helped ? "✨ Mit Hilfe gezündet — weiter geht's!" : stage.reward);
     render();
     if (!ui.isNarrowView()) ui.focusReadyStage();
 
@@ -110,13 +131,26 @@
       state.activeStage = null;
 
       if (game.isComplete(state.game)) {
-        ui.showCompletion(state.game, ui.isNarrowView());
+        ui.showCompletion(state.game, ui.isNarrowView(), openFinale);
+        openFinale();
       } else {
         ui.showIdle(nextHint());
       }
     }, 1100);
+  }
 
-    return true;
+  function openFinale() {
+    if (!state.game) return;
+
+    state.questionOpen = false;
+    ui.closeDialog();
+
+    finale.open({
+      stageCount: state.game.stageCount,
+      onClose: () => {
+        ui.showCompletion(state.game, ui.isNarrowView(), openFinale);
+      }
+    });
   }
 
   function handleViewportChange() {
@@ -157,8 +191,13 @@
 
     ui.hideReward();
     render();
-    ui.showIdle(`Neues Spiel — wähle ${state.stages[0].fuseLabel || "Lunte 1"}.`);
-    if (!ui.isNarrowView()) ui.focusReadyStage();
+
+    if (state.gate && state.gate.locked) {
+      ui.showIdle(state.gate.message);
+    } else {
+      ui.showIdle(`Neues Spiel — wähle ${state.stages[0].fuseLabel || "Lunte 1"}.`);
+      if (!ui.isNarrowView()) ui.focusReadyStage();
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

@@ -24,6 +24,7 @@
     <main class="layout">
       <section class="panel" aria-labelledby="battery-heading">
         <h2 id="battery-heading">Die Batterie</h2>
+        <p class="banner" id="gate-banner" role="status" hidden></p>
         <ol class="stage-list" id="stage-list"></ol>
         <p class="reward" id="reward" role="status" aria-live="polite" hidden></p>
       </section>
@@ -45,11 +46,32 @@
     <p class="feedback" id="dialog-feedback" role="status" aria-live="polite" hidden></p>
   </dialog>
 
+  <dialog class="finale-overlay" id="finale-dialog" aria-labelledby="finale-heading">
+    <div class="finale-sky" aria-hidden="true"></div>
+    <canvas class="finale-canvas" id="finale-canvas" aria-hidden="true"></canvas>
+    <div class="finale-veil" aria-hidden="true"></div>
+    <p class="finale-countdown" id="finale-countdown" aria-hidden="true"></p>
+    <div class="finale-content">
+      <div class="finale-greeting" id="finale-greeting" hidden>
+        <p class="finale-eyebrow" id="finale-eyebrow">Alle Lunten gezündet</p>
+        <h2 class="finale-title" id="finale-heading" tabindex="-1">Frohes Neues<br>Jahr!</h2>
+        <p class="finale-sub">Die ganze Batterie brennt — ein glückliches neues Jahr für dich und deine Familie.</p>
+        <div class="finale-actions">
+          <button class="btn" id="finale-sound" type="button" aria-pressed="false">♪ Ton an</button>
+          <button class="btn primary" id="finale-replay" type="button">Nochmal ansehen</button>
+          <button class="btn" id="finale-close" type="button">Schließen</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
   <script src="js/stages.js"></script>
   <script src="js/config.js"></script>
+  <script src="js/countdown.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/game.js"></script>
   <script src="js/ui.js"></script>
+  <script src="js/finale.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

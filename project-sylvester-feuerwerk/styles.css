@@ -557,9 +557,392 @@ body::before {
   font-size: 20px;
 }
 
+.completion-title:focus {
+  outline: none;
+}
+
 .completion-text {
   margin: 0;
   color: var(--ink-soft);
+}
+
+/* ---------- Datums-Hinweis ---------- */
+.banner {
+  margin: 0 0 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--gold-soft);
+  background: rgba(244, 199, 106, 0.10);
+  border: 1px solid rgba(244, 199, 106, 0.35);
+}
+
+/* ---------- Texteingabe ---------- */
+.question-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.text-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.text-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.text-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+.text-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.text-input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.text-input:disabled {
+  opacity: 0.6;
+}
+
+.hints {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hints:empty {
+  display: none;
+}
+
+.hint {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--gold-soft);
+  background: rgba(244, 199, 106, 0.08);
+  border: 1px solid rgba(244, 199, 106, 0.25);
+}
+
+.reveal {
+  align-self: flex-start;
+}
+
+/* ---------- Geschicklichkeit ---------- */
+.speed-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.speed-timer {
+  font-variant-numeric: tabular-nums;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--gold-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 199, 106, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.speed-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.speed-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+}
+
+.speed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.speed-target {
+  min-height: 64px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink);
+  font: inherit;
+  font-size: 24px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.speed-target:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--line-strong);
+}
+
+.speed-target:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.speed-target.hit {
+  border-color: rgba(127, 214, 162, 0.55);
+  background: rgba(127, 214, 162, 0.12);
+  color: #c9f5d9;
+}
+
+.speed-target.wrong {
+  border-color: rgba(242, 143, 122, 0.55);
+  background: rgba(242, 143, 122, 0.12);
+  color: var(--ember-soft);
+}
+
+/* ---------- Memory ---------- */
+.memory-moves {
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.memory-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--ink-faint);
+  font: inherit;
+  font-size: clamp(24px, 6vw, 34px);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.memory-card:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.memory-card:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.memory-card.flipped {
+  color: var(--gold);
+  background: rgba(244, 199, 106, 0.12);
+  border-color: rgba(244, 199, 106, 0.4);
+}
+
+.memory-card.matched {
+  color: #c9f5d9;
+  background: rgba(127, 214, 162, 0.12);
+  border-color: rgba(127, 214, 162, 0.4);
+  cursor: default;
+}
+
+/* ---------- Mitternachts-Finale ---------- */
+.finale-overlay {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 620px at 50% -6%, rgba(244, 199, 106, 0.12), transparent 64%),
+    radial-gradient(700px 420px at 50% 115%, rgba(242, 143, 122, 0.08), transparent 65%),
+    linear-gradient(180deg, #0a0f1e 0%, var(--bg-1) 42%, var(--bg-2) 78%, #0c1120 100%);
+}
+
+.finale-overlay::backdrop {
+  background: rgba(6, 9, 18, 0.86);
+}
+
+.finale-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.finale-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, rgba(255, 250, 235, 0.8) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 22% 9%, rgba(255, 250, 235, 0.6) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 34% 24%, rgba(255, 232, 190, 0.6) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 76% 14%, rgba(255, 250, 235, 0.75) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 88% 26%, rgba(255, 250, 235, 0.5) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 64% 8%, rgba(205, 214, 240, 0.6) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 46% 30%, rgba(255, 250, 235, 0.45) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 8% 42%, rgba(255, 250, 235, 0.35) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 94% 48%, rgba(255, 232, 190, 0.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 58% 40%, rgba(205, 214, 240, 0.3) 50%, transparent 51%);
+}
+
+.finale-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.finale-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 0 36%,
+    rgba(7, 11, 23, 0.34) 48%,
+    rgba(7, 11, 23, 0.68) 68%,
+    rgba(7, 11, 23, 0.86) 100%
+  );
+}
+
+.finale-countdown {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  translate: -50% -50%;
+  margin: 0;
+  z-index: 3;
+  font-size: clamp(88px, 18vw, 200px);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--gold-soft);
+  text-shadow: 0 0 42px rgba(244, 199, 106, 0.55), 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+
+.finale-content {
+  position: relative;
+  z-index: 4;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 20px clamp(20px, 6vh, 54px);
+}
+
+.finale-greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.finale-eyebrow {
+  display: inline-block;
+  margin: 0 0 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(8, 12, 24, 0.72);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+
+.finale-title {
+  margin: 0;
+  font-size: clamp(42px, 8vw, 100px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+  background: linear-gradient(180deg, #fff8e6 0%, var(--gold-soft) 42%, var(--gold) 78%, #d9a94d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 30px rgba(244, 199, 106, 0.28)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+}
+
+.finale-title:focus {
+  outline: none;
+}
+
+.finale-sub {
+  margin: 18px 0 0;
+  max-width: 34ch;
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: #dde3f2;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 28px rgba(0, 0, 0, 0.65);
+}
+
+.finale-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+
+.finale-actions .btn {
+  background: rgba(10, 15, 30, 0.6);
+}
+
+.finale-actions .btn.primary {
+  background: linear-gradient(180deg, var(--gold-soft), var(--gold));
+}
+
+.completion-finale {
+  margin-top: 16px;
 }
 
 /* ---------- Responsive ---------- */
@@ -616,6 +999,28 @@ body::before {
 
   .logo {
     font-size: 18px;
+  }
+
+  .text-row .btn {
+    flex: 1 1 100%;
+  }
+
+  .memory-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .finale-content {
+    padding: 16px 16px clamp(16px, 5vh, 40px);
+  }
+
+  .finale-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+
+  .finale-actions .btn {
+    flex: 1 1 0;
+    padding: 10px 12px;
   }
 }
 

@@ -13,11 +13,10 @@
     },
     {
       stage: 2,
-      type: "mc",
+      type: "text",
       fuseLabel: "Lunte 2",
       question: "Wie heißt der deutsche Brauch, bei dem geschmolzenes Blei in Wasser gegossen wird?",
-      options: ["Bleigießen", "Wachsziehen", "Korkenwerfen", "Gläserrücken"],
-      correctIndex: 0,
+      accepted: ["Bleigießen", "Bleigiessen"],
       reward: "✨ Zisch — Lunte 2 sprüht Funken!"
     },
     {
@@ -49,11 +48,12 @@
     },
     {
       stage: 6,
-      type: "mc",
+      type: "speedclick",
       fuseLabel: "Lunte 6",
-      question: "Woher stammt der Name „Silvester“?",
-      options: ["Von einem römischen Kaiser", "Vom Papst Silvester I.", "Von einem Feuerwerkshersteller", "Von einem Sternbild"],
-      correctIndex: 1,
+      question: "Zünde die fünf Lunten in aufsteigender Reihenfolge — von der kleinsten zur größten Zahl!",
+      targetCount: 5,
+      maxNumber: 200,
+      timeLimitMs: 10000,
       reward: "✨ Halbzeit! Lunte 6 zündet."
     },
     {
@@ -67,11 +67,10 @@
     },
     {
       stage: 8,
-      type: "mc",
+      type: "text",
       fuseLabel: "Lunte 8",
       question: "Wie heißt die letzte Nacht des Jahres auf Englisch?",
-      options: ["Christmas Eve", "New Year's Eve", "Boxing Day", "Halloween"],
-      correctIndex: 1,
+      accepted: ["New Year's Eve", "New Years Eve", "New Years' Eve"],
       reward: "✨ Zisch und knall — Lunte 8 brennt!"
     },
     {
@@ -85,12 +84,11 @@
     },
     {
       stage: 10,
-      type: "mc",
+      type: "memory",
       fuseLabel: "Lunte 10",
-      question: "Welches Tier gilt im deutschsprachigen Raum als klassischer Glücksbringer zu Silvester?",
-      options: ["Glücksrabe", "Glücksschwein", "Glückskatze", "Glücksfisch"],
-      correctIndex: 1,
-      reward: "✨ Fast am Ziel — Lunte 10 brennt!"
+      question: "Finde alle sechs Paare der Glücksbringer!",
+      pairs: ["🚀", "🐷", "🍀", "🥂", "🕛", "🎆"],
+      reward: "✨ Lunte 10 sprüht golden."
     },
     {
       stage: 11,
