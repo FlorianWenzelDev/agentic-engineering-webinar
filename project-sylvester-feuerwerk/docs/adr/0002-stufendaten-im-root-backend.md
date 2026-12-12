@@ -2,7 +2,7 @@
 
 ## Status
 
-Akzeptiert
+Abgelöst durch ADR 0004
 
 ## Kontext
 

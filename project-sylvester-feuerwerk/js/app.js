@@ -8,7 +8,9 @@
   const state = {
     stages: [],
     game: null,
-    token: 0
+    token: 0,
+    activeStage: null,
+    questionOpen: false
   };
 
   let els = null;
@@ -37,6 +39,20 @@
 
     els.resetButton.addEventListener("click", resetGame);
 
+    const dialog = document.getElementById("quiz-dialog");
+    dialog.addEventListener("close", () => {
+      if (dialog.open || ui.hasVisibleQuestion()) return;
+      state.questionOpen = false;
+      ui.focusReadyStage();
+    });
+
+    const narrowQuery = window.matchMedia("(max-width: 780px)");
+    if (narrowQuery.addEventListener) {
+      narrowQuery.addEventListener("change", handleViewportChange);
+    } else if (narrowQuery.addListener) {
+      narrowQuery.addListener(handleViewportChange);
+    }
+
     const stages = game.validateStages(root.STAGE_DATA);
     if (!stages) {
       ui.showIdle("Die Stufendaten fehlen oder sind ungültig.");
@@ -48,7 +64,7 @@
 
     render();
     if (game.isComplete(state.game)) {
-      ui.showCompletion(state.game);
+      ui.showCompletion(state.game, ui.isNarrowView());
     } else {
       ui.showIdle(nextHint());
     }
@@ -67,6 +83,8 @@
 
     state.token += 1;
     const token = state.token;
+    state.activeStage = stageNumber;
+    state.questionOpen = true;
 
     ui.hideReward();
     ui.renderQuestion(stage, state.game, (optionIndex) =>
@@ -88,6 +106,9 @@
     window.setTimeout(() => {
       if (state.token !== token) return;
 
+      state.questionOpen = false;
+      state.activeStage = null;
+
       if (game.isComplete(state.game)) {
         ui.showCompletion(state.game, ui.isNarrowView());
       } else {
@@ -96,6 +117,21 @@
     }, 1100);
 
     return true;
+  }
+
+  function handleViewportChange() {
+    if (!state.game) return;
+
+    if (
+      state.questionOpen &&
+      state.activeStage !== null &&
+      game.isStageReady(state.game, state.activeStage)
+    ) {
+      selectStage(state.activeStage);
+      return;
+    }
+
+    ui.closeDialog();
   }
 
   function nextHint() {
@@ -116,6 +152,8 @@
     storage.clear();
     state.game = game.createState(state.stages.length, []);
     state.token += 1;
+    state.activeStage = null;
+    state.questionOpen = false;
 
     ui.hideReward();
     render();

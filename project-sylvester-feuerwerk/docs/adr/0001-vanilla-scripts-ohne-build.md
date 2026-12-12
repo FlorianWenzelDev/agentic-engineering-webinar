@@ -15,6 +15,6 @@ Klassische `<script>`-Dateien mit klar getrennten globalen Namespaces: `APP_CONF
 ## Konsequenzen
 
 - Die App läuft per Doppelklick auf `index.html`, ohne Server fürs Frontend.
-- Die Ladereihenfolge in `index.html` ist verbindlich (config → storage → game → ui → app).
+- Die Ladereihenfolge in `index.html` ist verbindlich (stages → config → storage → game → ui → app).
 - Globale Namen sind eine bewusste Vereinfachung; eine spätere Modularisierung (ES-Module + Bundler) bleibt möglich.
 - Logik-Tests lassen sich ohne zusätzliche Test-Abhängigkeiten mit Node ausführen.

@@ -100,7 +100,19 @@
 
   function focusReadyStage() {
     const ready = els.stageList.querySelector(".stage.ready");
-    if (ready) ready.focus();
+    if (ready) {
+      ready.focus();
+      return;
+    }
+    const completionTitle = els.quizBody.querySelector(".completion-title");
+    if (completionTitle) completionTitle.focus();
+  }
+
+  function hasVisibleQuestion() {
+    const panelQuestion = els.quizBody.querySelector(".options");
+    const dialogQuestion =
+      els.quizDialog.open && els.dialogBody.querySelector(".options");
+    return Boolean(panelQuestion || dialogQuestion);
   }
 
   function showReward(text) {
@@ -149,6 +161,9 @@
 
   function renderQuestion(stage, state, onAnswer) {
     const narrow = isNarrowView();
+
+    if (!narrow) closeDialog();
+
     const targetHeading = narrow ? els.dialogHeading : els.quizHeading;
     const targetBody = narrow ? els.dialogBody : els.quizBody;
     const targetFeedback = narrow ? els.dialogFeedback : els.quizFeedback;
@@ -267,7 +282,9 @@
     renderStages,
     renderProgress,
     focusReadyStage,
+    hasVisibleQuestion,
     isNarrowView,
+    closeDialog,
     showReward,
     hideReward,
     showFeedback,

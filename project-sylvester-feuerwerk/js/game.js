@@ -74,7 +74,7 @@
       if (!Number.isInteger(stage) || stage < 1 || seenStages.has(stage)) return null;
       if (type !== "mc") return null;
       if (typeof question !== "string" || question.trim() === "") return null;
-      if (!Array.isArray(options) || options.length < 2 || options.length > 6) return null;
+      if (!Array.isArray(options) || options.length < 3 || options.length > 4) return null;
       if (!options.every((option) => typeof option === "string" && option.trim() !== "")) return null;
       if (
         !Number.isInteger(correctIndex) ||
